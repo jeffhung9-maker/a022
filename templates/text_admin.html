@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+<h1>文字管理</h1>
+<form method="post">
+<div>首頁標題</div><input name="home_title" value="{{ text.home_title }}" style="width:500px">
+<div>首頁說明</div><textarea name="home_intro">{{ text.home_intro }}</textarea>
+<div>頁尾文字</div><input name="footer_text" value="{{ text.footer_text }}" style="width:500px">
+<br><br><button type="submit">儲存</button>
+</form>
+<p><a href="/">返回首頁</a></p>
+</div>
+{% endblock %}

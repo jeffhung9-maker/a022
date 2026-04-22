@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">登入者：{{ user }}（{{ role }}） <a href="/change-password">更改密碼</a> <a href="/logout">登出</a> {% if role == 'admin' %}<a href="/text-admin">文字管理</a> <a href="/systems-admin">系統名稱管理</a>{% endif %}</div>
+<div class="card"><h1>{{ text.home_title }}</h1><p>{{ text.home_intro }}</p></div>
+<div class="card">
+<form method="get" action="/" class="search-box">
+<input type="text" name="q" placeholder="首頁搜尋檔名" value="{{ search }}">
+<button type="submit">搜尋</button>
+<a href="/search{% if search %}?q={{ search }}{% endif %}">進入搜尋結果頁</a>
+</form>
+</div>
+<div class="card">
+<h2>系統列表</h2>
+<table>
+<tr><th>系統</th><th>數量</th><th>最新</th><th>上傳時間</th></tr>
+{% for r in rows %}
+<tr><td><a href="/system/{{ r.code }}">{{ r.label }}</a></td><td>{{ r.count }}</td><td>{{ r.latest_display }}</td><td>{{ r.latest_time }}</td></tr>
+{% endfor %}
+</table>
+</div>
+<div class="card">{{ text.footer_text }}</div>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+<h1>系統名稱管理</h1>
+<form method="post">
+<table>
+<tr><th>系統代碼</th><th>顯示名稱</th></tr>
+{% for s in systems %}
+<tr><td>{{ s.code }}</td><td><input name="label_{{ s.code }}" value="{{ s.label }}"></td></tr>
+{% endfor %}
+</table>
+<br><button type="submit">儲存</button>
+</form>
+<p><a href="/">返回首頁</a></p>
+</div>
+{% endblock %}

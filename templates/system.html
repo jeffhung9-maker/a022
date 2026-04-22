@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">登入者：{{ user }}（{{ role }}） <a href="/">返回首頁</a> <a href="/change-password">更改密碼</a> <a href="/logout">登出</a></div>
+
+<div class="card">
+<h1>{{ label }}</h1>
+<form id="uploadForm" action="/upload/{{ code }}" method="post" enctype="multipart/form-data">
+<div id="dropzone" class="dropzone">
+<div><strong>拖拉檔案到這裡</strong>，或點下面按鈕選檔</div>
+<div class="small">支援多選、拖放、進度條</div>
+</div>
+<input id="fileInput" type="file" name="files" multiple accept=".xlsx,.xlsm,.pdf,.doc,.docx,.ppt,.pptx,.txt,.png,.jpg,.jpeg,.gif,.webp">
+<button type="button" id="uploadBtn">開始上傳</button>
+</form>
+<p>支援 Excel / PDF / Word / PPT / 圖片 / TXT</p>
+<p>同名檔不覆蓋，系統會在檔名後面自動加日期時間。</p>
+
+<div id="progressWrap" class="progress-wrap">
+<div class="progress-bar-bg"><div id="progressBar" class="progress-bar">0%</div></div>
+<div id="fileList" class="file-list"></div>
+</div>
+</div>
+
+<div class="card">
+<form method="get" class="search-box">
+<input type="text" name="q" placeholder="搜尋檔名" value="{{ search }}">
+<button type="submit">搜尋</button>
+</form>
+</div>
+
+<div class="card">
+<table>
+<tr><th>檔名主題</th><th>最新版本</th><th>上傳時間</th><th>版本數</th><th>版本列表</th></tr>
+{% for g in groups %}
+<tr>
+<td>{{ g.group_name }}</td>
+<td>{{ g.latest.display }}</td>
+<td>{{ g.latest.time }}</td>
+<td>{{ g.version_count }}</td>
+<td>
+<div class="version-block">
+{% for f in g.versions %}
+<div style="margin-bottom:8px;">
+<div><strong>{{ f.display }}</strong></div>
+<div class="small">{{ f.time }}</div>
+<div>
+<a href="/download/{{ code }}/{{ f.saved }}">下載</a>
+<a href="/view/{{ code }}/{{ f.saved }}" target="_blank">預覽</a>
+{% if role == 'admin' %}
+<form action="/delete/{{ code }}/{{ f.saved }}" method="post" style="display:inline;">
+<button type="submit" onclick="return confirm('確定刪除？')">刪除</button>
+</form>
+{% endif %}
+</div>
+</div>
+{% endfor %}
+</div>
+</td>
+</tr>
+{% endfor %}
+</table>
+</div>
+
+<script>
+const dropzone = document.getElementById('dropzone');
+const fileInput = document.getElementById('fileInput');
+const uploadBtn = document.getElementById('uploadBtn');
+const progressWrap = document.getElementById('progressWrap');
+const progressBar = document.getElementById('progressBar');
+const fileList = document.getElementById('fileList');
+const apiUrl = "/upload-api/{{ code }}";
+
+function showSelectedFiles(files){
+  const names = Array.from(files).map(f => "• " + f.name);
+  fileList.textContent = names.length ? names.join("\n") : "尚未選擇檔案";
+}
+dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('dragover'); });
+dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+dropzone.addEventListener('drop', (e) => { e.preventDefault(); dropzone.classList.remove('dragover'); fileInput.files = e.dataTransfer.files; showSelectedFiles(fileInput.files); });
+dropzone.addEventListener('click', () => fileInput.click());
+fileInput.addEventListener('change', () => showSelectedFiles(fileInput.files));
+uploadBtn.addEventListener('click', () => {
+  const files = fileInput.files;
+  if (!files || files.length === 0) { alert('請先選擇檔案'); return; }
+  const formData = new FormData();
+  for (const file of files) formData.append('files', file);
+  progressWrap.style.display = 'block';
+  progressBar.style.width = '0%';
+  progressBar.textContent = '0%';
+  const xhr = new XMLHttpRequest();
+  xhr.open('POST', apiUrl, true);
+  xhr.upload.onprogress = function(e) {
+    if (e.lengthComputable) {
+      const percent = Math.round((e.loaded / e.total) * 100);
+      progressBar.style.width = percent + '%';
+      progressBar.textContent = percent + '%';
+    }
+  };
+  xhr.onload = function() {
+    if (xhr.status >= 200 && xhr.status < 300) {
+      progressBar.style.width = '100%';
+      progressBar.textContent = '100%';
+      setTimeout(() => location.reload(), 500);
+    } else { alert('上傳失敗'); }
+  };
+  xhr.onerror = function() { alert('上傳失敗，請稍後再試'); };
+  xhr.send(formData);
+});
+</script>
+{% endblock %}

@@ -1,0 +1,82 @@
+[
+  {
+    "code": "SAP",
+    "label": "SAP"
+  },
+  {
+    "code": "AD",
+    "label": "AD"
+  },
+  {
+    "code": "Email",
+    "label": "Email"
+  },
+  {
+    "code": "VPN",
+    "label": "VPN"
+  },
+  {
+    "code": "CRM",
+    "label": "CRM"
+  },
+  {
+    "code": "HR",
+    "label": "HR"
+  },
+  {
+    "code": "ERP",
+    "label": "ERP"
+  },
+  {
+    "code": "NAS",
+    "label": "NAS"
+  },
+  {
+    "code": "BO",
+    "label": "BO"
+  },
+  {
+    "code": "MES",
+    "label": "MES"
+  },
+  {
+    "code": "OA",
+    "label": "OA"
+  },
+  {
+    "code": "Portal",
+    "label": "Portal"
+  },
+  {
+    "code": "BI",
+    "label": "BI"
+  },
+  {
+    "code": "Payroll",
+    "label": "Payroll"
+  },
+  {
+    "code": "EIP",
+    "label": "EIP"
+  },
+  {
+    "code": "DMS",
+    "label": "DMS"
+  },
+  {
+    "code": "WMS",
+    "label": "WMS"
+  },
+  {
+    "code": "POS",
+    "label": "POS"
+  },
+  {
+    "code": "Helpdesk",
+    "label": "Helpdesk"
+  },
+  {
+    "code": "Others",
+    "label": "Others"
+  }
+]

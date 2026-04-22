@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card"><h1>Excel 預覽：{{ name }}</h1><p><a href="/system/{{ code }}">返回系統頁</a></p></div>
+<div class="card"><table>
+{% for row in rows %}
+<tr>{% for cell in row %}<td>{{ cell }}</td>{% endfor %}</tr>
+{% endfor %}
+</table></div>
+{% endblock %}

@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: account-permission-system
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    healthCheckPath: /login
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: SECRET_KEY
+        generateValue: true
+      - key: RENDER_STORAGE_PATH
+        value: /opt/render/project/src/storage

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+<h1>登入</h1>
+<form method="post">
+<input name="u" placeholder="帳號">
+<input name="p" type="password" placeholder="密碼">
+<button type="submit">登入</button>
+</form>
+<p>admin / Admin@123456</p>
+<p>viewer / Viewer@123456</p>
+<p>防暴力登入：錯誤 3 次會鎖 30 秒</p>
+</div>
+{% endblock %}

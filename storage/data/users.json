@@ -1,0 +1,10 @@
+{
+  "admin": {
+    "pw": "ad89b64d66caa8e30e5d5ce4a9763f4ecc205814c412175f3e2c50027471426d",
+    "role": "admin"
+  },
+  "viewer": {
+    "pw": "3e9d68599f64d77ce16d4cb1d93f8fa2e3b8d5a5b77d4e3541235174a51c13a4",
+    "role": "viewer"
+  }
+}
